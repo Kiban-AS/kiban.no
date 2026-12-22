@@ -36,12 +36,12 @@ projects:
     description: Ny informasjonsplattform for etatens kjernesystemer. Erik utviklet Terraform-moduler som resten av plattformen bygget på, drev GitLab og Terraform Enterprise for rundt 100 brukere, og etablerte en ende-til-ende livssyklus for Terraform-moduler med Packer og pipelines. Han innførte også Post Incident Reviews og en change-prosess for de kritiske fellestjenestene.
     tech: [Terraform, Terraform Enterprise, GitLab, Packer, HashiCorp Vault, Consul, Nomad, Jenkins, Prometheus, Grafana, Splunk]
 
-references: []
-  # Kodemaker shows quotes, not phone numbers. Ask a few references for 3-5 sentences.
-  # - quote: Sitat.
-  #   name: Navn Navnesen
-  #   role: Teamleder
-  #   company: Firma
+# Quotes only, never phone numbers. Excerpt from a public LinkedIn recommendation
+# (2026-02-03); the sentence naming the project is left out until the NDA check.
+references:
+  - quote: Erik keeps his eyes on the ball, he is constantly looking for improvements, learning new technology and drives development with his experience and insight - in short our "go-to-guy". I wish Erik all the best and I hope to work with him again.
+    name: Anne Lee Jardstål
+    role: Teamleder for plattformteamet
 
 certifications:
   - { name: "KCSA: Kubernetes and Cloud Native Security Associate", year: 2026 }

@@ -81,7 +81,7 @@ const tech = [
           {d.references.map((r) => (
             <blockquote class="mb-8 border-l-4 border-primary pl-4">
               <p>«{r.quote}»</p>
-              <footer class="mt-2 text-sm">{r.name}, {r.role}, {r.company}</footer>
+              <footer class="mt-2 text-sm">{[r.name, r.role, r.company].filter(Boolean).join(", ")}</footer>
             </blockquote>
           ))}
         </div>

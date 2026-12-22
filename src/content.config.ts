@@ -150,7 +150,7 @@ const folkCollection = defineCollection({
           quote: z.string(),
           name: z.string(),
           role: z.string(),
-          company: z.string(),
+          company: z.string().optional(),
         }),
       )
       .default([]),
