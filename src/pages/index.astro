@@ -2,7 +2,8 @@
 import Base from "@/layouts/Base.astro";
 import Cta from "@/layouts/components/Cta.astro";
 import { markdownify } from "@/lib/utils/textConverter";
-import { getEntry } from "astro:content";
+import { Image } from "astro:assets";
+import { getCollection, getEntry } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
 const homepage = (await getEntry(
@@ -10,6 +11,7 @@ const homepage = (await getEntry(
   "-index"
 )) as CollectionEntry<"homepage">;
 const { banner, feature, services, call_to_action } = homepage.data;
+const people = (await getCollection("folk")).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Base>
@@ -32,6 +34,31 @@ const { banner, feature, services, call_to_action } = homepage.data;
             )
           }
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- People -->
+  <section class="section pt-0">
+    <div class="container">
+      <div class="flex flex-wrap justify-center gap-16">
+        {
+          people.map((p) => (
+            <a href={`/folk/${p.id}`} class="group block text-center max-w-xs">
+              <Image
+                src={p.data.photo}
+                width={360}
+                height={360}
+                alt={p.data.name}
+                class="mx-auto rounded-full object-cover"
+                style="width: 180px; height: 180px;"
+              />
+              <h2 class="h4 mt-4 group-hover:text-primary">{p.data.name}</h2>
+              <p class="text-primary font-medium">{p.data.title}</p>
+              <span class="btn btn-primary mt-4 inline-block">Se full CV</span>
+            </a>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -59,7 +86,7 @@ const { banner, feature, services, call_to_action } = homepage.data;
 
   <!-- Services -->
   {
-    services!.map((service, index) => {
+    services?.map((service, index) => {
       const isOdd = index % 2 > 0;
       return (
         <section class={`section ${isOdd && "bg-light"}`}>
@@ -88,17 +115,6 @@ const { banner, feature, services, call_to_action } = homepage.data;
       );
     })
   }
-
-  <!-- Team teaser -->
-  <section class="section bg-light">
-    <div class="container text-center">
-      <h2>Vi er to konsulenter</h2>
-      <p class="mt-4 mx-auto max-w-2xl text-lg">
-        Kiban er et lite og fokusert selskap. To spesialister som jobber tett med kundene sine, uten mellomledere og selgere. Bare folk som kan faget sitt.
-      </p>
-      <a class="btn btn-primary mt-6" href="/folk">Møt oss</a>
-    </div>
-  </section>
 
   <!-- Call to Action -->
   <Cta cta={call_to_action} />

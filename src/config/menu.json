@@ -5,10 +5,6 @@
       "url": "/"
     },
     {
-      "name": "Folk",
-      "url": "/folk"
-    },
-    {
       "name": "Blogg",
       "url": "/blogg"
     }
