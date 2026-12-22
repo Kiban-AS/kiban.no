@@ -53,4 +53,4 @@ education:
 interests: []
 ---
 
-Spesialist på Kubernetes, automatisering og skyplattformer. Fokuserer på robuste, skalerbare løsninger som teamet faktisk kan drifte.
+Spesialist på Kubernetes, automatisering og skyplattformer. Fokuserer på robuste, skalerbare løsninger.

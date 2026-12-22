@@ -27,6 +27,8 @@ const homepageCollection = defineCollection({
           name: z.string(),
           icon: z.string().optional(),
           content: z.string().optional(),
+          // blog post id; the "Les mer" link shows only once that post is published
+          post: z.string().optional(),
         }),
       ),
     }),

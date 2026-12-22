@@ -6,7 +6,7 @@ email: erik@kiban.no
 order: 1
 links:
   - { label: GitHub, url: "https://github.com/erisnar" }
-  # - { label: LinkedIn, url: "https://www.linkedin.com/in/..." }
+  - { label: LinkedIn, url: "https://www.linkedin.com/in/eriksna/" }
 
 # TODO: favorites and learning are yours to pick. work = core stack from the CV.
 technologies:
@@ -63,4 +63,4 @@ interests: []
   #   text: Et par setninger i første person.
 ---
 
-Erik er plattformutvikler og Kubestronaut, med alle de fem Kubernetes-sertifiseringene fra CNCF. Siden 2017 har han bygget og driftet plattformer for store statlige etater og et mediehus, fra Terraform-moduler og GitLab for rundt hundre brukere til Kubernetes-clustere for videoproduksjon. Han trives best tett på driften, der plattformen må tåle hverdagen og teamene skal klare seg selv når han går videre.
+Erik er plattformutvikler og Kubestronaut, med alle de fem Kubernetes-sertifiseringene fra CNCF. Siden 2017 har han bygget og driftet plattformer for store statlige etater og et mediehus, fra Terraform-moduler og GitLab til Kubernetes-clustere.
