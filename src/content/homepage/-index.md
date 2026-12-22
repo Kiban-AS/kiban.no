@@ -16,8 +16,6 @@ feature:
     - name: "CI/CD og GitOps"
       content: "Vi bygger moderne løsninger med fokus på sikkerhet."
       post: gitops-1-source-of-truth
-    - name: "Norsk forankring"
-      content: "Norske konsulenter som forstår norske virksomheter."
     - name: "Infrastruktur som kode"
       content: "Terraform, Helm og Kustomize. Infrastrukturen din er reproduserbar og versjonert."
       post: useful-tools-terraform
@@ -25,7 +23,7 @@ feature:
       content: "Prometheus, Grafana og Loki. Vi sørger for at du alltid vet hva som skjer."
       post: alloy-grafana-cloud-alerting
     - name: "Skyplattformer"
-      content: "Azure, AWS og Google Cloud. Vi hjelper deg uavhengig av skyleverandør."
+      content: "Azure og AWS. Vi hjelper deg uavhengig av skyleverandør."
       post: aws-iam-access-key-rotation
 
 # # services
@@ -54,7 +52,7 @@ feature:
 # call_to_action
 call_to_action:
   title: Skal vi ta en prat?
-  content: Ta kontakt for en uforpliktende prat. Send oss en e-post på post@kiban.no.
+  content: Ta kontakt for en uforpliktende prat. Send oss en e-post på [post@kiban.no](mailto:post@kiban.no).
   image: "/images/cta.png"
   button:
     enable: false

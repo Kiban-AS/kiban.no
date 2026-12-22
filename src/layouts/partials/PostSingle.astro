@@ -2,10 +2,11 @@
 import { markdownify } from "@/lib/utils/textConverter";
 import { Image } from "astro:assets";
 import { render } from "astro:content";
+import dateFormat from "@/lib/utils/dateFormat";
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const { title, image } = post.data;
+const { title, image, date } = post.data;
 ---
 
 <section class="section">
@@ -24,7 +25,8 @@ const { title, image } = post.data;
               />
             )
           }
-          <h1 set:html={markdownify(title)} class="h2 text-left my-6" />
+          <h1 set:html={markdownify(title)} class="h2 text-left mt-6 mb-2" />
+          {date && <p class="mb-6 text-left text-sm opacity-70">{dateFormat(date)}</p>}
 
           <div class="content mb-16 text-left">
             <Content />

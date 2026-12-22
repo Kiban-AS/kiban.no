@@ -1,6 +1,6 @@
 ---
 title: "Book Review - The Unicorn Project"
-date: 2021-06-26
+date: 2026-10-15
 image: "/images/blogg/unicorn-project.jpg"
 authors: ["erik-snartland"]
 categories: ["Book review"]

@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import config from "@/config/config.json";
 import { plainify } from "@/lib/utils/textConverter";
+import dateFormat from "@/lib/utils/dateFormat";
 
 const { post, index } = Astro.props;
 const { summary_length } = config.settings;
@@ -24,6 +25,7 @@ const { summary_length } = config.settings;
       {post.data.title}
     </a>
   </h2>
+  {post.data.date && <p class="mb-2 text-sm opacity-70">{dateFormat(post.data.date)}</p>}
   <p set:html={plainify(post.body.slice(0, summary_length))} />
-  <a class="btn btn-primary mt-4" href={`/blogg/${post.id}`}> Read More </a>
+  <a class="btn btn-primary mt-4" href={`/blogg/${post.id}`}>Les mer</a>
 </div>

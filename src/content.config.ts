@@ -74,22 +74,6 @@ const homepageCollection = defineCollection({
 
 
 
-// FAQ collection schema
-const faqCollection = defineCollection({
-  loader: glob({ pattern: "**/-*.{md,mdx}", base: "src/content/faq" }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    draft: z.boolean(),
-    faqs: z.array(
-      z.object({
-        title: z.string(),
-        answer: z.string(),
-      }),
-    ),
-  }),
-});
-
 // Blog collection schema
 const blogCollection = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "src/content/blogg" }),
@@ -173,5 +157,4 @@ export const collections = {
   pages: pagesCollection,
   folk: folkCollection,
 
-  faq: faqCollection,
 };
