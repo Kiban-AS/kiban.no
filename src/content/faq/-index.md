@@ -19,5 +19,5 @@ faqs:
     answer: Absolutt. Vi holder gjerne workshops og opplæringsøkter for utviklerteam og driftsteam. Temaer inkluderer Kubernetes-grunnkurs, GitOps med ArgoCD, sikker CI/CD og observability med Prometheus og Grafana.
 
   - title: Hvordan engasjerer vi dere?
-    answer: Ta kontakt via e-post eller skjemaet på kontaktsiden. Vi setter opp et innledende møte uten forpliktelser, avklarer omfang og behov, og legger frem et tilbud. Vi jobber typisk som innleide konsulenter på timesbasis eller fastpris for avgrensede prosjekter.
+    answer: Ta kontakt på post@kiban.no. Vi setter opp et innledende møte uten forpliktelser, avklarer omfang og behov, og legger frem et tilbud. Vi jobber typisk som innleide konsulenter på timesbasis eller fastpris for avgrensede prosjekter.
 ---

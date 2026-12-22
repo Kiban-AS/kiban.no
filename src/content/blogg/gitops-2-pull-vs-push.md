@@ -1,6 +1,7 @@
 ---
 title: "GitOps part 2: Pull vs push deployments"
 date: 2026-12-21
+image: "/images/blogg/gitops-pull-vs-push.jpg"
 draft: true
 categories: ["GitOps"]
 tags: ["gitops-series", "gitops", "ci-cd", "kubernetes"]

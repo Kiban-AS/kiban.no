@@ -1,0 +1,44 @@
+---
+import Base from "@/layouts/Base.astro";
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+
+const people = (await getCollection("folk")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Folk | Kiban" description="Vi er to erfarne konsulenter innen DevSecOps og plattformutvikling i Norge.">
+  <section class="section">
+    <div class="container">
+      <div class="text-center mb-12">
+        <h1>Folka bak Kiban</h1>
+      </div>
+      <div class="flex flex-wrap justify-center gap-16">
+        {
+          people.map((p) => (
+            <a href={`/folk/${p.id}`} class="group block text-center max-w-xs">
+              <Image
+                src={p.data.photo}
+                width={360}
+                height={360}
+                alt={p.data.name}
+                class="mx-auto rounded-full object-cover"
+                style="width: 180px; height: 180px;"
+              />
+              <h2 class="h4 mt-4 group-hover:text-primary">{p.data.name}</h2>
+              <p class="text-primary font-medium">{p.data.title}</p>
+              <span class="btn btn-primary mt-4 inline-block">Se full CV</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <section class="section bg-light">
+    <div class="container text-center">
+      <h2>Ta kontakt</h2>
+      <p class="mt-4 mx-auto max-w-xl text-lg">
+        Ønsker du å snakke med oss om et oppdrag? Send oss en e-post på post@kiban.no.
+      </p>
+    </div>
+  </section>
+</Base>

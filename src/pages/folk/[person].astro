@@ -1,0 +1,134 @@
+---
+import Base from "@/layouts/Base.astro";
+import { getSinglePage } from "@/lib/contentParser.astro";
+import { sortByDate } from "@/lib/utils/sortFunctions";
+import { Image } from "astro:assets";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const people = await getCollection("folk");
+  return people.map((p) => ({ params: { person: p.id }, props: { p } }));
+}
+
+const { p } = Astro.props;
+const d = p.data;
+const { Content } = await render(p);
+const first = d.name.split(" ")[0];
+const posts = sortByDate(await getSinglePage("blogg")).filter((post: any) =>
+  post.data.authors.includes(p.id),
+);
+const tech = [
+  ["Favoritter for tiden", d.technologies.favorites],
+  ["Bruker på jobben", d.technologies.work],
+  ["Vil lære mer", d.technologies.learning],
+].filter(([, list]) => list.length) as [string, string[]][];
+---
+
+<Base title={`${d.name} | Kiban`} description={`${d.name}, ${d.title} i Kiban.`}>
+  <section class="section">
+    <div class="container max-w-4xl">
+      <div class="flex flex-col md:flex-row gap-10 items-center md:items-start">
+        <Image
+          src={d.photo}
+          width={480}
+          height={480}
+          alt={d.name}
+          class="rounded-full object-cover shrink-0"
+          style="width: 240px; height: 240px;"
+        />
+        <div>
+          <h1 class="h2">{d.name}</h1>
+          <p class="text-primary font-medium text-lg">{d.title}</p>
+          <div class="content mt-4"><Content /></div>
+          <p class="mt-4">
+            <a href={`mailto:${d.email}`} class="text-primary">{d.email}</a>
+            {d.links.map((l) => <> · <a href={l.url} class="text-primary">{l.label}</a></>)}
+          </p>
+        </div>
+      </div>
+
+      {tech.length > 0 && (
+        <div class="mt-16">
+          <h2 class="h3 mb-4">Teknologi</h2>
+          {tech.map(([label, list]) => (
+            <div class="mb-4">
+              <h3 class="h6 mb-2">{label}</h3>
+              <ul class="flex flex-wrap gap-2">
+                {list.map((t) => <li class="rounded-full bg-light px-3 py-1 text-sm">{t}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {d.projects.length > 0 && (
+        <div class="mt-16">
+          <h2 class="h3 mb-4">Prosjekter</h2>
+          {d.projects.map((pr) => (
+            <div class="mb-8">
+              <h3 class="h5">{pr.customer}{pr.years && <span class="font-normal text-base"> · {pr.years}</span>}</h3>
+              {pr.role && <p class="italic">{pr.role}</p>}
+              <p class="mt-2">{pr.description}</p>
+              {pr.tech.length > 0 && <p class="mt-1 text-sm">{pr.tech.join(", ")}</p>}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {d.references.length > 0 && (
+        <div class="mt-16">
+          <h2 class="h3 mb-4">Referanser</h2>
+          {d.references.map((r) => (
+            <blockquote class="mb-8 border-l-4 border-primary pl-4">
+              <p>«{r.quote}»</p>
+              <footer class="mt-2 text-sm">{r.name}, {r.role}, {r.company}</footer>
+            </blockquote>
+          ))}
+        </div>
+      )}
+
+      {posts.length > 0 && (
+        <div class="mt-16">
+          <h2 class="h3 mb-4">Bloggposter</h2>
+          <ul>
+            {posts.map((post: any) => (
+              <li class="mb-2"><a href={`/blogg/${post.id}`} class="text-primary">{post.data.title}</a></li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {d.certifications.length > 0 && (
+        <div class="mt-16">
+          <h2 class="h3 mb-4">Sertifiseringer</h2>
+          <ul>
+            {d.certifications.map((c) => (
+              <li class="mb-1">{c.year}: {c.url ? <a href={c.url} class="text-primary">{c.name}</a> : c.name}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {d.education.length > 0 && (
+        <div class="mt-16">
+          <h2 class="h3 mb-4">Utdanning</h2>
+          <ul>
+            {d.education.map((e) => <li class="mb-1">{e.years}: {e.degree}, {e.school}</li>)}
+          </ul>
+        </div>
+      )}
+
+      {d.interests.length > 0 && (
+        <div class="mt-16">
+          <h2 class="h3 mb-4">{first} snakker gjerne om</h2>
+          {d.interests.map((i) => (
+            <div class="mb-6">
+              <h3 class="h5">{i.title}</h3>
+              <p>{i.text}</p>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

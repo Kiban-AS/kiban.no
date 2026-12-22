@@ -31,7 +31,7 @@ const currentPosts = sortedPosts.slice(0, config.settings.pagination);
             {
               currentPosts[0].data.image && (
                 <Image
-                  class="rounded-lg"
+                  class="rounded-lg aspect-[2/1] w-full object-cover"
                   src={currentPosts[0].data.image}
                   alt={currentPosts[0].data.title}
                   width={925}

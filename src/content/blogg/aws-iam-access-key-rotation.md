@@ -2,7 +2,7 @@
 title: "Automatically rotate IAM user access keys"
 date: 2021-10-11
 draft: true
-authors: ["Samiul Saki Chowdhury"]
+authors: ["samiul-saki-chowdhury"]
 categories: ["Security"]
 tags: ["aws", "iam", "lambda", "secrets-manager", "terraform", "cloudformation"]
 ---

@@ -1,6 +1,7 @@
 ---
 title: "GitOps part 1: Your source of truth is not what is running"
 date: 2026-12-21
+image: "/images/blogg/gitops-source-of-truth.jpg"
 draft: true
 categories: ["GitOps"]
 tags: ["gitops-series", "gitops", "terraform", "drift"]

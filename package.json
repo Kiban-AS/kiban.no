@@ -1,8 +1,8 @@
 {
-  "name": "bigspring-light-astro",
-  "version": "4.0.1",
-  "description": "astro personal blog theme",
-  "author": "themefisher",
+  "name": "kiban.no",
+  "version": "1.0.0",
+  "description": "Nettsiden til Kiban AS",
+  "author": "Kiban AS",
   "license": "MIT",
   "type": "module",
   "scripts": {

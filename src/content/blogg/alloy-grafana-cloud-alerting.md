@@ -1,6 +1,7 @@
 ---
 title: "From per-host exporters to Grafana Alloy and Grafana Cloud alerting"
 date: 2026-12-21
+image: "/images/blogg/alloy-observability.jpg"
 draft: true
 categories: ["Observability"]
 tags: ["grafana", "alloy", "prometheus", "alerting"]

@@ -1,6 +1,8 @@
 ---
 title: "Book Review - The Phoenix Project"
 date: 2021-03-11
+image: "/images/blogg/phoenix-project.jpg"
+authors: ["erik-snartland"]
 categories: ["Book review"]
 tags: ["book review", "devops"]
 ---

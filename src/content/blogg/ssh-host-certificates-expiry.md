@@ -1,6 +1,7 @@
 ---
 title: "SSH host certificates that expire silently when config management is off"
 date: 2026-12-21
+image: "/images/blogg/ssh-host-certificates.jpg"
 draft: true
 categories: ["Security"]
 tags: ["ssh", "certificates", "config-management", "monitoring"]

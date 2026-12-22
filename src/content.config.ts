@@ -71,46 +71,6 @@ const homepageCollection = defineCollection({
 });
 
 
-//pricing collection schema
-const pricingCollection = defineCollection({
-  loader: glob({ pattern: "**/-*.{md,mdx}", base: "src/content/pricing" }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string().optional(),
-    draft: z.boolean(),
-    plans: z
-      .array(
-        z.object({
-          title: z.string(),
-          subtitle: z.string().optional(),
-          price: z.number(),
-          type: z.string(),
-          recommended: z.boolean().optional(),
-          features: z.array(z.string()),
-          button: z.object({
-            label: z.string(),
-            link: z.string().default("/contact"),
-          }),
-        }),
-      )
-      .optional(),
-
-    call_to_action: z
-      .object({
-        title: z.string(),
-        content: z.string(),
-        image: z.string(),
-        button: z
-          .object({
-            enable: z.boolean().default(true),
-            label: z.string(),
-            link: z.string().default("/contact"),
-          })
-          .optional(),
-      })
-      .optional(),
-  }),
-});
 
 // FAQ collection schema
 const faqCollection = defineCollection({
@@ -156,12 +116,60 @@ const pagesCollection = defineCollection({
   }),
 });
 
+// People collection schema: one file per person, body = short bio
+const folkCollection = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "src/content/folk" }),
+  schema: z.object({
+    name: z.string(),
+    title: z.string(),
+    photo: z.string(),
+    email: z.string(),
+    order: z.number().default(0),
+    links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
+    technologies: z
+      .object({
+        favorites: z.array(z.string()).default([]),
+        work: z.array(z.string()).default([]),
+        learning: z.array(z.string()).default([]),
+      })
+      .default({ favorites: [], work: [], learning: [] }),
+    projects: z
+      .array(
+        z.object({
+          customer: z.string(),
+          role: z.string().optional(),
+          years: z.string().optional(),
+          description: z.string(),
+          tech: z.array(z.string()).default([]),
+        }),
+      )
+      .default([]),
+    references: z
+      .array(
+        z.object({
+          quote: z.string(),
+          name: z.string(),
+          role: z.string(),
+          company: z.string(),
+        }),
+      )
+      .default([]),
+    certifications: z
+      .array(z.object({ name: z.string(), year: z.number(), url: z.string().optional() }))
+      .default([]),
+    education: z
+      .array(z.object({ degree: z.string(), school: z.string(), years: z.string() }))
+      .default([]),
+    interests: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
+  }),
+});
+
 // Export collections
 export const collections = {
   homepage: homepageCollection,
   blogg: blogCollection,
   pages: pagesCollection,
+  folk: folkCollection,
 
-  pricing: pricingCollection,
   faq: faqCollection,
 };

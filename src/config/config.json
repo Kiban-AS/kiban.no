@@ -17,15 +17,14 @@
   },
 
   "params": {
-    "contact_form_action": "#",
-    "footer_content": "Vi hjelper norske virksomheter med å bygge stabile, skalerbare plattformer med Kubernetes i kjernen.",
-    "copyright": "© 2026 Kiban AS. Alle rettigheter forbeholdt."
+    "footer_content": "Vi hjelper norske virksomheter med å bygge stabile og skalerbare plattformer.",
+    "copyright": "© 2026 Kiban AS."
   },
 
   "metadata": {
     "meta_author": "Kiban AS",
     "meta_image": "/images/og-image.png",
-    "meta_description": "Kiban er et norsk konsulentselskap med to spesialister innen DevOps og platform engineering. Vi hjelper deg med Kubernetes, CI/CD og skyinfrastruktur."
+    "meta_description": "Kiban er et norsk konsulentselskap med to spesialister innen DevOps og plattform. Vi hjelper deg med Kubernetes, CI/CD, skyinfrastruktur og mye mer."
   },
 
   "google_tag_manager": {

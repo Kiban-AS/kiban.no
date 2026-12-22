@@ -1,6 +1,8 @@
 ---
 title: "Useful tools working with Terraform"
 date: 2021-08-29
+image: "/images/blogg/terraform-tools.jpg"
+authors: ["erik-snartland"]
 categories: ["Infrastructure"]
 tags: ["terraform", "tools"]
 ---

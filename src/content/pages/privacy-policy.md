@@ -11,7 +11,7 @@ Kiban AS («vi», «oss») respekterer ditt personvern og er forpliktet til å b
 
 #### Hvilke opplysninger vi samler inn
 
-Vi samler kun inn personopplysninger du frivillig gir oss, for eksempel navn og e-postadresse når du kontakter oss via kontaktskjemaet på nettstedet.
+Vi samler kun inn personopplysninger du frivillig gir oss, for eksempel navn og e-postadresse når du kontakter oss på e-post.
 
 Vi bruker ingen sporings- eller analyseverktøy som samler inn data om besøkende uten samtykke.
 

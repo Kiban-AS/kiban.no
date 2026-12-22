@@ -1,6 +1,7 @@
 ---
 title: "Running Ansible and CI runners as non-root"
 date: 2026-12-21
+image: "/images/blogg/non-root-runners.jpg"
 draft: true
 categories: ["DevOps"]
 tags: ["ansible", "ci-cd", "security", "github-actions"]

@@ -1,6 +1,7 @@
 ---
 title: "Why our small static site needed Dependabot"
 date: 2026-12-21
+image: "/images/blogg/dependabot.jpg"
 draft: true
 categories: ["DevOps"]
 tags: ["dependabot", "astro", "nodejs", "supply-chain"]

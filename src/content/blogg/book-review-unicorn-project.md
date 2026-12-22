@@ -1,6 +1,8 @@
 ---
 title: "Book Review - The Unicorn Project"
 date: 2021-06-26
+image: "/images/blogg/unicorn-project.jpg"
+authors: ["erik-snartland"]
 categories: ["Book review"]
 tags: ["book review", "devops"]
 ---

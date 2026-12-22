@@ -22,3 +22,6 @@ package-lock.json
 
 # ignore .astro directory
 .astro
+
+# original photos with GPS/EXIF; only stripped copies go in public/
+photos-raw/

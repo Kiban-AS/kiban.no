@@ -11,7 +11,7 @@ const { summary_length } = config.settings;
   {
     post.data.image && (
       <Image
-        class="rounded-lg"
+        class="rounded-lg aspect-[2/1] w-full object-cover"
         src={post.data.image}
         alt={post.data.title}
         width={index === 0 ? 925 : 445}
